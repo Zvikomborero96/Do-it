@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Do It - To-Do List App</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <!-- Fixed sidebar (non-moving on desktop). Hidden on small screens. -->
+    <aside class="app-sidebar" aria-label="Main navigation">
+      <div class="sidebar-inner">
+        <div class="sidebar-brand">
+          <h3>Do It</h3>
+        </div>
+        <nav class="nav flex-column mb-3">
+          <a class="nav-link active" href="#" data-view="tasks" id="nav-tasks">Tasks</a>
+          <a class="nav-link" href="#" data-view="calendar" id="nav-calendar">Calendar</a>
+          <a class="nav-link" href="#" data-view="settings" id="nav-settings">Settings</a>
+        </nav>
+
+        <div class="sidebar-section mb-3">
+          <div class="d-grid">
+            <button id="btn-create-task" class="btn btn-primary btn-sm">Create Task</button>
+          </div>
+        </div>
+
+        <div class="sidebar-section">
+          <h6 class="text-uppercase small text-muted">Tags</h6>
+          <ul id="tag-list" class="nav flex-column">
+            <!-- Tag items inserted here -->
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <header class="app-hero bg-primary text-white p-4 mb-4">
+      <div class="container">
+        <h1 class="mb-0">Do It</h1>
+        <p class="lead">Your web-based To-Do List app</p>
+      </div>
+    </header>
+
+    <main class="app-content container">
+      <section id="tasks-view" class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h4 mb-0">Tasks</h2>
+          <div>
+            <span id="current-filter" class="small text-muted me-2">All</span>
+            <button id="btn-create-top" class="btn btn-sm btn-success">Create</button>
+          </div>
+        </div>
+
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Add a Task</h5>
+            <form id="task-form" class="row g-2">
+          <div class="col-md-6">
+            <input
+              type="text"
+              id="task-input"
+              name="task"
+              class="form-control"
+              placeholder="Enter a new task"
+              required
+            />
+          </div>
+
+          <!-- datetime-local provides a native calendar/time picker in most browsers -->
+          <div class="col-md-4">
+            <input
+              type="datetime-local"
+              id="task-datetime"
+              name="due"
+              class="form-control"
+              aria-label="Task due date and time"
+            />
+          </div>
+
+          <div class="col-md-2 d-grid">
+            <button type="submit" class="btn btn-success w-100">Add</button>
+          </div>
+
+          <div class="col-12">
+            <div class="form-check mt-1">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                value=""
+                id="task-reminder"
+              />
+              <label
+                class="form-check-label small text-muted"
+                for="task-reminder"
+              >
+                Remind me at the selected time
+              </label>
+            </div>
+          </div>
+        </form>
+            </form>
+          </div>
+        </div>
+
+        <section>
+          <ul id="task-list" class="list-group">
+            <!-- Tasks will be dynamically inserted here -->
+          </ul>
+        </section>
+      </section>
+
+      <!-- Calendar view (hidden by default) -->
+      <section id="calendar-view" class="mb-4" style="display:none;">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h4 mb-0">Calendar</h2>
+          <div>
+            <button id="cal-back" class="btn btn-sm btn-outline-secondary">Prev</button>
+            <button id="cal-next" class="btn btn-sm btn-outline-secondary">Next</button>
+          </div>
+        </div>
+        <div id="calendar" class="card p-3">
+          <!-- simple calendar grid rendered by JS -->
+        </div>
+      </section>
+
+      <section id="settings-view" style="display:none;">
+        <h2 class="h4">Settings</h2>
+        <p class="text-muted">No settings yet.</p>
+      </section>
+  </main>
+    <footer class="bg-light text-center py-3 mt-4">
+      <small>&copy; 2024 Do It App</small>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>

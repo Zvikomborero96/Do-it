@@ -1,0 +1,274 @@
+/*
+  style.css - Do It app
+  ---------------------
+  Purpose:
+    A lightweight stylesheet that complements Bootstrap and provides a clean,
+    slightly customized UI for the "Do It" To-Do list app. Focuses on a
+    card-based layout, pleasant micro-interactions (transitions), and a small
+    set of CSS utilities used by the app JavaScript.
+
+  Structure & Conventions:
+    - Variables are declared in :root for easy theme tweaking.
+    - Each visual block below is documented with a short comment describing
+      the intent so contributors can safely modify the styles.
+
+  Notes for maintainers:
+    - Keep changes lightweight: Bootstrap provides the baseline. Only
+      override what is necessary (spacing, subtle shadows, transitions).
+    - This file intentionally avoids complex layout rules — layout should be
+      handled by Bootstrap grid/classes where possible.
+*/
+
+/* -----------------------------
+   CSS variables / theme tokens
+   -----------------------------
+   Central place for colors, radii, shadows used throughout the stylesheet.
+   Change these values to quickly adapt the app's appearance.
+*/
+:root {
+  --bg: #f8fafc; /* light neutral page background */
+  --card: #ffffff; /* cards and panels */
+  --muted: #6c757d; /* subtle text like footer */
+  --accent: #0d6efd; /* Bootstrap primary color */
+  --success: #198754;
+  --danger: #dc3545;
+  --radius: 10px; /* default border radius for cards and items */
+  --shadow: 0 6px 18px rgba(22, 28, 37, 0.06); /* soft drop shadow */
+}
+
+/* -----------------------------
+   Page basics
+   -----------------------------
+   Minimal global rules: background and font stack.
+*/
+html,
+body {
+  height: 100%;
+  background: var(--bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+
+/* -----------------------------
+   Header / hero
+   -----------------------------
+   Uses a simple gradient to create a friendly, app-like hero area. Keep
+   colors in sync with Bootstrap's primary to feel cohesive.
+*/
+header {
+  background: linear-gradient(
+    90deg,
+    rgba(13, 110, 253, 1) 0%,
+    rgba(99, 102, 241, 1) 100%
+  );
+  color: #fff;
+}
+
+/* -----------------------------
+   Main container adjustments
+   -----------------------------
+   Narrow the main content column and lift it slightly so the header acts as
+   a hero background. This creates a card-on-hero effect.
+*/
+main.container {
+  max-width: 760px;
+  margin-top: -36px; /* pull up so header looks like a hero */
+}
+
+/* Layout: fixed sidebar + content area */
+.app-sidebar {
+  position: fixed;
+  left: 18px;
+  /* place the sidebar below the header using the header height variable */
+  top: calc(var(--header-height, 88px) + 18px);
+  bottom: 18px;
+  width: 220px;
+  z-index: 1000;
+  display: block;
+}
+
+.sidebar-inner {
+  height: 100%;
+  border-radius: 14px;
+  padding: 18px;
+  /* glassmorphic background */
+  background: rgba(255, 255, 255, 0.06);
+  /* place the vendor-prefixed property first for compatibility/linting */
+  -webkit-backdrop-filter: blur(8px) saturate(120%);
+  backdrop-filter: blur(8px) saturate(120%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 30px rgba(22, 28, 37, 0.06);
+  color: #fff;
+}
+
+.sidebar-brand h3 {
+  margin: 0 0 8px 0;
+}
+
+/* Hide the sidebar on small screens and convert to top spacing */
+@media (max-width: 991px) {
+  .app-sidebar {
+    display: none;
+  }
+  main.app-content {
+    padding-top: 8px;
+  }
+}
+
+/* Push the main container to the right to make room for the sidebar */
+main.app-content.container {
+  max-width: 820px;
+  margin-left: 260px;
+  margin-top: -36px;
+}
+
+/*
+  Ensure the header defines a header-height value that the sidebar can
+  reference. If you need a different header height adjust the variable.
+*/
+.app-hero {
+  --header-height: 88px; /* default header height used for sidebar placement */
+  position: relative;
+  z-index: 1100; /* make sure header sits above the sidebar */
+}
+
+/* -----------------------------
+   Section "card" wrapper
+   -----------------------------
+   The form and tasks each live inside these card-like sections. Hovering
+   applies a small lift and deeper shadow to emphasize interactivity.
+*/
+section {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.35)
+  );
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+section:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(22, 28, 37, 0.08);
+}
+
+/* -----------------------------
+   Form controls (task input)
+   -----------------------------
+   Slightly taller input for comfortable tapping on mobile and a subtle
+   focus ring that matches the accent color.
+*/
+#task-form .form-control {
+  height: 48px;
+  border-radius: 8px;
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+#task-form .form-control:focus {
+  box-shadow: 0 8px 24px rgba(13, 110, 253, 0.08);
+  border-color: var(--accent);
+}
+
+/* -----------------------------
+   Buttons
+   -----------------------------
+   Small micro-interaction to make buttons feel responsive when pressed.
+*/
+.btn {
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.998);
+}
+
+/* -----------------------------
+   Task list items
+   -----------------------------
+   Visual treatment for each task row. We avoid heavy borders and instead
+   use soft rounding, spacing and hover lift so items look tappable.
+*/
+.list-group-item {
+  border: none;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  transition: background 180ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+
+.list-group-item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 249, 250, 1) 0%,
+    rgba(243, 244, 246, 1) 100%
+  );
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(22, 28, 37, 0.04);
+}
+
+/* Text portion of a task (left side) */
+.task-text {
+  display: inline-block;
+  max-width: 520px;
+  word-break: break-word;
+  transition: color 150ms ease, opacity 150ms ease, text-decoration 150ms ease;
+}
+
+/* Checkbox sizing and small animation when checked */
+.form-check-input {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.form-check-input:checked {
+  transform: scale(1.05);
+}
+
+/* -----------------------------
+   Small helpers
+   -----------------------------
+*/
+footer small {
+  color: var(--muted);
+}
+
+/* -----------------------------
+   Responsive tweaks
+   -----------------------------
+   Keep task text readable on small screens by narrowing its max width.
+*/
+@media (max-width: 575px) {
+  .task-text {
+    max-width: 200px;
+  }
+}
+
+/* -----------------------------
+   Accessibility: Focus outlines
+   -----------------------------
+   Ensure keyboard users see a clear focus outline without relying on
+   browser defaults that can be inconsistent.
+*/
+button:focus,
+a:focus,
+input:focus {
+  outline: 3px solid rgba(13, 110, 253, 0.12);
+  outline-offset: 3px;
+}
+
+/* -----------------------------
+   Utility: completed task
+   -----------------------------
+   Applied when a task is marked complete. We rely on JS to toggle this
+   class (see `js/app.js`). Keep the rules simple so they compose with
+   Bootstrap classes.
+*/
+.task-completed {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
